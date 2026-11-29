@@ -9,7 +9,9 @@ rootless Podman. Application dependencies stay inside the container.
 **See a real run.** The Azure Python sample returned `HTTP 200 Hello, World!`
 through a loopback preview with the container network disabled. The session was
 destroyed and its wheel cache was explicitly pruned.
-[Recorded CLI transcript](evidence/azure-sample.cast) · [Plan, logs, metrics and timings](evidence/azure-sample.json)
+[Real terminal recording](evidence/terminal.cast) · [Recorded CLI transcript](evidence/azure-sample.cast) · [Plan, logs, metrics and timings](evidence/azure-sample.json)
+
+![Recorded Flask trial in a real terminal](evidence/terminal.gif)
 
 ## First run on Fedora
 
@@ -93,7 +95,7 @@ content policy. Use a separate browser profile when testing unfamiliar web conte
 | doctor | Check enforcement prerequisites on the actual host. |
 | inspect, plan | Analyze source bytes and review a versioned plan. Add --json for evidence and review ID. |
 | try | Reacquire source, verify approval, prepare dependencies and start the guarded process. |
-| ps, logs, stats | Observed container state, bounded logs and Podman counters. |
+| ps, logs, stats, watch | Observed state, bounded logs, Podman counters and a refreshing terminal inspector. |
 | preview | Serve the approved local HTTP port through a foreground, loopback-only GET relay. |
 | stop, destroy | Stop an owned container or remove it and its private storage. |
 | cleanup --dry-run | List retained sessions, including failures and interrupted preparations. |
@@ -105,6 +107,13 @@ Export with `./quarantine export SESSION > capsule.json`. Exported local plans
 contain hashes and require an independently supplied matching source directory.
 Podman metrics vary by backend. QUARANTINE does not attribute network requests or
 trace every file access.
+
+## GitHub button
+
+The development extension adds **TRY LOCALLY** on GitHub repository pages. Its
+native bridge opens a read-only review. Starting an app requires approval in a
+separate local terminal. The Chromium interaction was tested in a fresh headless
+profile. See [development installation and verification](browser/README.md).
 
 ## Measurements
 

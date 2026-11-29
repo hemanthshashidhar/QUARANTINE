@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CLI = str(ROOT/"quarantine")
 sys.path.insert(0, str(ROOT/"tests"))
-from security_cases import verify
+from security_cases import resource_pressure, verify
 
 
 def run(*args, ok=True):
@@ -53,6 +53,8 @@ def lifecycle(fixture, port=False):
                     relay.terminate()
         else:
             assert "Hello from the disposable" in run("logs", sid)
+        inspector = subprocess.check_output([CLI, "watch", sid], text=True, timeout=10)
+        assert sid in inspector and "PIDs" in inspector
         assert run("stats", sid)
         assert run("export", sid) == review["plan"]
         assert run("stop", sid)["observed"] == "exited"
@@ -69,7 +71,8 @@ def test_all():
         try:
             for fixture in ("python-cli", "python-web", "node-web", "offline-wheel"):
                 lifecycle(fixture, fixture.endswith("web"))
-            verify(run, CLI)
+            verify(run)
+            resource_pressure(run)
         finally:
             for retained in run("ps"):
                 print(retained, run("logs", retained["id"], ok=False), flush=True)

@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 import tarfile
+import time
 
 import backend as b
 from cache import inventory
@@ -43,12 +44,17 @@ def review(p):
     return "\n".join(lines)
 
 
+def format_stats(rows):
+    return "\n".join(f"CPU {r.get('cpu_percent', '?')}    RAM {r.get('mem_usage', '?')}    "
+                     f"PIDs {r.get('pids', '?')}    Network {r.get('net_io', '?')}" for r in rows)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="quarantine", description="TRY ANYTHING. INSTALL NOTHING.")
     commands = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("inspect", "plan", "try", "doctor", "ps", "logs", "stats", "stop", "destroy", "export", "preview", "cleanup", "cache"):
+    for name in ("inspect", "plan", "try", "doctor", "ps", "logs", "stats", "stop", "destroy", "export", "preview", "cleanup", "cache", "watch"):
         sub = commands.add_parser(name)
-        if name != "preview":
+        if name not in ("preview", "watch"):
             sub.add_argument("--json", action="store_true")
         if name in {"inspect", "plan", "try"}:
             sub.add_argument("source")
@@ -59,7 +65,7 @@ def main():
             sub.add_argument("--port", type=int, help="review a read-only HTTP preview")
         if name == "try":
             sub.add_argument("--approve", metavar="REVIEW_ID", help="approve this exact reviewed plan")
-        if name in {"logs", "stats", "stop", "destroy", "export", "preview"}:
+        if name in {"logs", "stats", "stop", "destroy", "export", "preview", "watch"}:
             sub.add_argument("session")
         if name == "cache":
             sub.add_argument("action", choices=["list", "prune"])
@@ -105,7 +111,10 @@ def main():
                 elif args.approve != identity(plan):
                     raise Error("Review the plan, then pass --approve with its exact review ID")
                 with b.lock():
-                    state = b.start(snap, plan)
+                    def progress(message):
+                        if not args.json:
+                            print("  · " + message, file=sys.stderr, flush=True)
+                    state = b.start(snap, plan, progress)
                     out = b.status(state["id"])
                 if not args.json:
                     print(f"Session {out['id']}   {out['observed']}\n  quarantine logs {out['id']}\n  quarantine destroy {out['id']}")
@@ -123,6 +132,27 @@ def main():
                 out = inventory(b.root(), args.action == "prune" and not args.dry_run)
         elif cmd == "doctor":
             out = b.capabilities()
+        elif cmd == "watch":
+            while True:
+                with b.lock():
+                    state = b.status(args.session)
+                    c = b.container(args.session)
+                    if not c or state["observed"] != "running":
+                        print(f"{args.session}   {state['observed']}")
+                        return 0
+                    rows = json.loads(b.pod("stats", "--no-stream", "--format=json", c["Id"]).stdout)
+                    recent = b.logs(args.session).splitlines()[-5:]
+                interactive = sys.stdout.isatty() and os.environ.get("TERM") != "dumb"
+                if interactive:
+                    print("\033[2J\033[H", end="")
+                print("QUARANTINE    /    " + args.session)
+                print(format_stats(rows))
+                print("\nRecent application output")
+                for line in recent:
+                    print("  | " + safe(line))
+                if not interactive:
+                    return 0
+                time.sleep(1)
         elif cmd == "preview":
             serve(args.session)
             return 0
@@ -152,6 +182,17 @@ def main():
                         out = b.status(sid)
                     else:
                         out = json.loads(b.pod("stats", "--no-stream", "--format=json", c["Id"]).stdout)
+        if not args.json and cmd in ("ps", "cleanup"):
+            if out:
+                print("SESSION                       RECORDED     OBSERVED     EXIT")
+                for row in out:
+                    print(f"{row['id']:<29} {row['phase']:<12} {row['observed']:<12} {row['exit_code']}")
+            else:
+                print("No retained sessions.")
+            return 0
+        if not args.json and cmd == "stats":
+            print(safe(format_stats(out)))
+            return 0
         print(safe(out) if isinstance(out, str) and not args.json else json.dumps(out, indent=2))
         return 0
     except (Error, OSError, ValueError, RecursionError, EOFError, tarfile.TarError, subprocess.SubprocessError) as e:

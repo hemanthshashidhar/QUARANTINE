@@ -1,0 +1,8 @@
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#141716;color:#eeeee7}
+body{margin:0}main{max-width:48rem;margin:8vh auto;padding:1.5rem}
+header{border-bottom:1px solid #424943;padding-bottom:1.5rem}header img{width:210px}
+h1{margin:2rem 0 .4rem;font-size:clamp(1.5rem,4vw,2.5rem);overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;margin:2rem 0}
+dt,dd{margin:0;border-top:1px solid #404741;padding:.65rem 0}dt{color:#b5bcb4}
+dd,#fallback{font-family:monospace;overflow-wrap:anywhere}button{font:inherit;font-weight:600;background:#bada9d;color:#152111;border:0;border-radius:4px;padding:.8rem 1.2rem;cursor:pointer}
+button:focus-visible{outline:3px solid white;outline-offset:3px}

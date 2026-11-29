@@ -111,10 +111,11 @@ def container(sid):
     return c
 
 
-def start(snapshot, plan):
+def start(snapshot, plan, progress=lambda message: None):
     if plan["blockers"] or not plan["startup"]:
         raise Error("Only supported, reviewed plans may start")
     caps = capabilities()
+    progress("Rootless Podman, SELinux, seccomp and cgroup delegation verified")
     if plan["artifacts"] and caps["arch"] != "amd64":
         raise Error("Curated Flask wheels currently require x86-64")
     if pod("image", "exists", plan["image"], check=False).returncode:
@@ -135,6 +136,7 @@ def start(snapshot, plan):
             target.write_bytes(data)
             target.chmod(0o444)
         if plan["artifacts"]:
+            progress("Acquiring and verifying the reviewed wheels")
             wheel_dir = app/".quarantine-wheels"
             wheel_dir.mkdir()
             with deadline(60):
@@ -165,11 +167,13 @@ def start(snapshot, plan):
                 plan["image"], "-c", guard, "guard", *plan["startup"]]
         state["phase"] = "starting"
         record(path, state)
+        progress("Creating read-only environment with networking disabled")
         pod(*args)
         c = container(sid)
         if not c or any(m["Destination"] != "/app" or m.get("RW") for m in c["Mounts"]
                         if m["Type"] != "tmpfs"):
             raise Error("Unexpected container mounts")
+        progress("Starting the isolation guard" + (" and offline installation" if plan["build"] else ""))
         pod("start", c["Id"])
         # A guard exit is observable even for terminal apps that finish immediately.
         for _ in range(50):
@@ -196,6 +200,7 @@ def start(snapshot, plan):
             raise Error("Process exited during startup: " + logs(sid))
         state["phase"] = "running" if c["State"]["Running"] else "stopped"
         record(path, state)
+        progress("HTTP readiness check passed" if plan["preview_port"] else "Process state verified")
     except BaseException as exc:
         state["phase"] = "failed"
         record(path, state)

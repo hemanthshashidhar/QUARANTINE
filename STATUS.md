@@ -1,6 +1,6 @@
 # Session handoff
 M0–M2 implemented and verified on Fedora. M3 completed for controlled Python/Node
-web fixtures and one authorized public Flask repository. M4 cache, metrics and
+web fixtures and one authorized public Flask repository. M4 live inspector, cache, metrics and
 capsule replay verified. Working name collides with an existing sandbox CLI.
 
 ## Verified public workflow
@@ -15,7 +15,7 @@ images were already present. Both sessions destroyed and verified absent.
 All seven wheel files pruned. See evidence/azure-sample.json for raw results.
 
 ## Tests and host
-- 16 static/regression tests passed; Python compileall and tabnanny passed.
+- 19 static/native/regression tests passed; Python compileall and tabnanny passed.
 - Real rootless suite passed: Python CLI, Python HTTP, Node HTTP, offline wheel
   installation, read-only mounts, synthetic host file and environment canaries,
   changed approval, cgroups, timeout, startup and pip failures and cleanup.
@@ -34,8 +34,27 @@ All seven wheel files pruned. See evidence/azure-sample.json for raw results.
 ## Limitations and continuation
 Offline-only build/runtime. Curated Flask or vendored wheels, limited Node
 entry points, read-only preview with JavaScript disabled. No general resolver,
-VM, native browser integration or MCP in the verified CLI slice. No external
+VM or MCP. Browser integration status follows. No external
 Node repository has been authorized. No release or publication.
-Git initially has no configured author. Obtain real author details for a commit.
-Next task: implement and test a user-click-only native browser review bridge
-against an isolated temporary browser profile before public launch.
+## Subsequent browser milestone
+The CLI/public Flask milestone is committed locally as 84fee29. A disposable
+headless Chromium profile passed the TRY LOCALLY interaction, extension-owned
+review tab, registered native bridge and actual static Flask plan. Native schema,
+message size and fixed terminal argv are covered by regression tests. Firefox
+bundle generated. Desktop Ptyxis handoff with a human approval and the Firefox
+click path still need interactive acceptance testing. Install instructions:
+browser/README.md. No personal browser or agent configuration was changed.
+The real PTY recording and GIF are in evidence/terminal.*. Build-time updates
+now identify actual acquisition, creation and readiness. The watch command reads
+live counters and recent logs.
+Current milestone: M5 development integration. Next exact task: verify the
+Ptyxis terminal handoff in a graphical test session, followed by Firefox.
+A second Chromium run on the live authorized GitHub page passed the real button
+click and native read-only review. The Intel GPU description also differs from
+lspci output: this host exposes AMD Stoney integrated graphics. No GPU device
+was passed through. The 619,496-byte curated wheel cache was verified and pruned.
+
+Final full rootless suite including live inspector passed. Bounded synthetic
+workloads observed process creation denied at the PID limit, an OOM kill inside
+the memory cgroup, and increased CPU throttling under the one-CPU quota. The
+timeout fixture allowed ten seconds to avoid racing readiness on a loaded laptop.

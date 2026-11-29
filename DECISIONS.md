@@ -15,3 +15,8 @@ images may be shared with unrelated workflows and are never pruned automatically
 A read-only application-level HTTP relay via podman exec permits previews with
 network=none. It deliberately trades full browser compatibility for an explicit,
 testable boundary. Non-HTTP protocols need a separate design.
+
+
+Browser review uses native messaging and an extension-owned page. The browser can
+ask Ptyxis to open a commit-pinned interactive trial. Approval stays in the CLI.
+Long-lived access tokens and web-accessible management endpoints are unnecessary.

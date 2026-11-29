@@ -27,5 +27,11 @@ a fixed working directory.
 - tests/azure_sample.py drives the shipped CLI against the authorized commit.
   tests/lifecycle.py drives controlled positive and negative backend paths.
 
-A VM backend, general dependency resolver, write-capable HTTP forwarding, full
-browser integration and MCP remain separate milestones.
+A VM backend, general dependency resolver, write-capable HTTP forwarding and
+MCP remain planned components.
+
+The development browser extension now implements the native review path in
+browser/. The CLI remains independently installable. Chromium's content script,
+service worker, extension-owned review page and framed native host have passed a
+disposable-profile browser test. Firefox packaging uses a background script and
+fixed extension ID. On Fedora, terminal handoff calls Ptyxis with separate argv.

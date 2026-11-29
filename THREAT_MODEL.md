@@ -38,3 +38,12 @@ Failure records are recoverable by exact session ID. Concurrent lifecycle writes
 share one lock. Destroy fails closed on ownership mismatch or backend errors.
 Explicitly interrupting the CLI can leave a labeled container or snapshot until
 destroy. The conmon-enforced runtime timeout outlives the CLI.
+
+The optional browser integration registers a native host for a fixed extension
+identity. Content scripts request review from top-level GitHub repository pages
+after trusted clicks. Background code derives the repo from the sender URL.
+Native messages are length bounded and schema checked. Only a public plan or a
+terminal review of a specific commit is available. The terminal receives fixed
+argv and demands ordinary interactive approval. Extension pages render repository
+data using textContent. An existing malicious same-user native process remains
+outside this boundary.

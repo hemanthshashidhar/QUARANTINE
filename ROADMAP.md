@@ -15,3 +15,6 @@ Verified on Fedora: M0 foundation, M1 bounded snapshots and review, M2 guarded
 offline lifecycle, M3 Python/Node fixture previews and an authorized public Flask
 run, M4 wheel cache accounting/pruning and verified capsule replay. Wider framework
 compatibility and full interactive observation remain open.
+
+M5 Chromium development integration passed a live GitHub button-to-review test.
+Desktop approval acceptance and a Firefox browser run remain open.
