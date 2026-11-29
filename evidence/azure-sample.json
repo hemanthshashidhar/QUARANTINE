@@ -1,0 +1,162 @@
+{
+  "commit": "88e10137a9c852d02b3ca4b0a5cac46c419b55d9",
+  "date": "2026-11-29T08:02:12.148081+00:00",
+  "plan": {
+    "plan": {
+      "version": 1,
+      "source": "Azure-Samples/python-docs-hello-world",
+      "commit": "88e10137a9c852d02b3ca4b0a5cac46c419b55d9",
+      "snapshot": "e5cb26c130197aa26f959ff126e79d9ad0f520387dbe706eeccc1ce63156993a",
+      "files": 2,
+      "runtime": "Python",
+      "framework_hints": [
+        "flask"
+      ],
+      "manifests": [
+        "requirements.txt"
+      ],
+      "runtime_requirement": null,
+      "lifecycle_scripts": [],
+      "image": "docker.io/library/python@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e",
+      "install": "verified Flask wheels into disposable scratch",
+      "build": [
+        [
+          "/usr/local/bin/python3",
+          "-I",
+          "-m",
+          "pip",
+          "--isolated",
+          "install",
+          "--no-index",
+          "--find-links=/app/.quarantine-wheels",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "--target=/tmp/site",
+          "-r",
+          "/app/requirements.txt"
+        ]
+      ],
+      "artifacts": [
+        {
+          "filename": "flask-3.1.3-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl",
+          "size": 103424,
+          "sha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c"
+        },
+        {
+          "filename": "werkzeug-3.1.6-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/4d/ec/d58832f89ede95652fd01f4f24236af7d32b70cab2196dfcc2d2fd13c5c2/werkzeug-3.1.6-py3-none-any.whl",
+          "size": 225166,
+          "sha256": "7ddf3357bb9564e407607f988f683d72038551200c704012bb9a4c523d42f131"
+        },
+        {
+          "filename": "jinja2-3.1.6-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+          "size": 134899,
+          "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+        },
+        {
+          "filename": "click-8.3.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/98/78/01c019cdb5d6498122777c1a43056ebb3ebfeef2076d9d026bfe15583b2b/click-8.3.1-py3-none-any.whl",
+          "size": 108274,
+          "sha256": "981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6"
+        },
+        {
+          "filename": "itsdangerous-2.2.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl",
+          "size": 16234,
+          "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+        },
+        {
+          "filename": "blinker-1.9.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl",
+          "size": 8458,
+          "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"
+        },
+        {
+          "filename": "markupsafe-3.0.3-cp313-cp313-musllinux_1_2_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/b5/99/16a5eb2d140087ebd97180d95249b00a03aa87e29cc224056274f2e45fd6/markupsafe-3.0.3-cp313-cp313-musllinux_1_2_x86_64.whl",
+          "size": 23041,
+          "sha256": "8485f406a96febb5140bfeca44a73e3ce5116b2501ac54fe953e488fb1d03b12"
+        }
+      ],
+      "startup": [
+        "/usr/local/bin/python3",
+        "-B",
+        "-m",
+        "flask",
+        "--app",
+        "app:app",
+        "run",
+        "--no-debugger",
+        "--no-reload",
+        "--host=127.0.0.1",
+        "--port=8000"
+      ],
+      "detection": "inferred Flask WSGI object app:app",
+      "env_names": [],
+      "requested": {
+        "dependency_install": true,
+        "preview_port": 8000
+      },
+      "policy": {
+        "network": "none",
+        "build_network": "none",
+        "filesystem": "read-only managed snapshot",
+        "scratch_mib": 16,
+        "memory_mib": 256,
+        "cpus": 1,
+        "pids": 64,
+        "seconds": 300,
+        "host_credentials": false,
+        "host_devices": false
+      },
+      "preview_port": 8000,
+      "health": "HTTP GET /",
+      "cleanup": "remove container, snapshot and session record; retain base image",
+      "limitation": "Rootless containers share the host kernel",
+      "blockers": []
+    },
+    "review_id": "67af7ee7492fe4eb81b0e72f3b433fdca19476f451d46a20351e12fdb2f74b1d"
+  },
+  "session": "q-5f2bef23c2c9e08489fd02b9",
+  "http": {
+    "status": 200,
+    "body": "Hello, World!"
+  },
+  "stats": [
+    {
+      "id": "0be25b888e5c",
+      "name": "q-5f2bef23c2c9e08489fd02b9",
+      "cpu_time": "11.059474s",
+      "cpu_percent": "75.03%",
+      "avg_cpu": "75.03%",
+      "mem_usage": "26.91MB / 268.4MB",
+      "mem_percent": "10.02%",
+      "net_io": "0B / 0B",
+      "block_io": "0B / 0B",
+      "pids": "1"
+    }
+  ],
+  "logs": "Looking in links: /app/.quarantine-wheels\nProcessing ./app/.quarantine-wheels/flask-3.1.3-py3-none-any.whl (from -r /app/requirements.txt (line 1))\nProcessing ./app/.quarantine-wheels/blinker-1.9.0-py3-none-any.whl (from Flask->-r /app/requirements.txt (line 1))\nProcessing ./app/.quarantine-wheels/click-8.3.1-py3-none-any.whl (from Flask->-r /app/requirements.txt (line 1))\nProcessing ./app/.quarantine-wheels/itsdangerous-2.2.0-py3-none-any.whl (from Flask->-r /app/requirements.txt (line 1))\nProcessing ./app/.quarantine-wheels/jinja2-3.1.6-py3-none-any.whl (from Flask->-r /app/requirements.txt (line 1))\nProcessing ./app/.quarantine-wheels/markupsafe-3.0.3-cp313-cp313-musllinux_1_2_x86_64.whl (from Flask->-r /app/requirements.txt (line 1))\nProcessing ./app/.quarantine-wheels/werkzeug-3.1.6-py3-none-any.whl (from Flask->-r /app/requirements.txt (line 1))\nInstalling collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, Flask\n\nSuccessfully installed Flask-3.1.3 blinker-1.9.0 click-8.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.3 werkzeug-3.1.6\n * Serving Flask app 'app:app'\n * Debug mode: off\n\u001b[31m\u001b[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\u001b[0m\n * Running on http://127.0.0.1:8000\n\u001b[33mPress CTRL+C to quit\u001b[0m\n127.0.0.1 - - [29/Nov/2026 08:01:43] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 08:01:44] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 08:01:45] \"GET / HTTP/1.0\" 200 -\n",
+  "wheel_cache_bytes": 619496,
+  "timings_seconds": {
+    "plan": 2.114,
+    "plan_initial": 1.656,
+    "inspect": 0.96,
+    "try": 13.983,
+    "preview_and_get": 1.215,
+    "logs": 0.605,
+    "stats": 0.479,
+    "export": 0.285,
+    "cache list": 0.588,
+    "destroy": 3.257,
+    "ps": 0.408,
+    "cache prune": 0.587,
+    "try_cold_wheels": 15.484,
+    "try_warm_wheels": 13.983
+  },
+  "post_destroy_sessions": []
+}

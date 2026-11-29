@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" role="img" aria-labelledby="title">
+<title id="title">QUARANTINE</title>
+<rect width="360" height="88" rx="8" fill="#161918"/>
+<g fill="none" stroke="#a7e88a" stroke-width="4" stroke-linejoin="round">
+<path d="M39 10 68 26v32L39 75 11 59V27z"/>
+<path d="m39 25 16 9v18l-16 9-15-9V34zM24 34l15 9 16-9m-16 9v18"/>
+<path d="m51 59 19 13"/>
+</g>
+<text x="84" y="53" fill="#f1f0e7" font-family="monospace" font-size="35" font-weight="bold">QUARANTINE</text>
+</svg>
