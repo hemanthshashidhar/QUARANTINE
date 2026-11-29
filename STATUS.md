@@ -34,8 +34,7 @@ All seven wheel files pruned. See evidence/azure-sample.json for raw results.
 ## Limitations and continuation
 Offline-only build/runtime. Curated Flask or vendored wheels, limited Node
 entry points, read-only preview with JavaScript disabled. No general resolver,
-VM or MCP. Browser integration status follows. No external
-Node repository has been authorized. No release or publication.
+VM or MCP. Browser integration status follows. The authorized public Node trial is recorded below. No release or publication.
 ## Subsequent browser milestone
 The CLI/public Flask milestone is committed locally as 84fee29. A disposable
 headless Chromium profile passed the TRY LOCALLY interaction, extension-owned
@@ -58,3 +57,15 @@ Final full rootless suite including live inspector passed. Bounded synthetic
 workloads observed process creation denied at the PID limit, an OOM kill inside
 the memory cgroup, and increased CPU throttling under the one-CPU quota. The
 timeout fixture allowed ten seconds to avoid racing readiness on a loaded laptop.
+
+
+## Public Node trial
+Bitshank-2338/devweekends-nodejs-fundamentals commit f3852cfe2150210acc4fb39b9212e03cb7c21754 passed.
+The planner checks a simple minimum Node major against the pinned image; unsupported ranges remain blocked.
+Both the homepage (2394 bytes) and /api/info returned HTTP 200 through the preview. The server reported
+v22.23.5, matching the pinned image metadata. Approved start took 5.452 s and destruction took 3.543 s.
+No session remained in the private test state. Only the read-only homepage and info route were tested;
+the snapshot excludes the app's JSON and text data files. No install or build step was needed.
+20 unit/regression tests passed. Reproduce with python3 -I tests/public_node.py after building the CLI.
+Changed files: src/plan.py, tests/test_core.py, tests/public_node.py, evidence/public-node.json, README and STATUS.
+Next milestone task remains graphical Ptyxis approval and Firefox handoff verification.

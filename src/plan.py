@@ -8,6 +8,8 @@ from dataclasses import asdict, dataclass
 from source import Error, MANIFESTS
 from flask_wheels import WHEELS
 
+# Major version shipped by the pinned Node image below.
+NODE_MAJOR = 22
 IMAGES = {
     "Python": "docker.io/library/python@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e",
     "Node.js": "docker.io/library/node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
@@ -112,7 +114,13 @@ def compile_plan(snapshot, port=None, policy=None):
                       "--no-index", "--find-links=" + wheel_dir, "--only-binary=:all:", "--no-cache-dir",
                       "--no-compile", "--disable-pip-version-check", "--target=/tmp/site",
                       "-r", "/app/requirements.txt"]]
-    if requirement:
+    if node and "node" in engines:
+        minimum = re.fullmatch(r">= *(0|[1-9][0-9]{0,3})", requirement.strip()) if isinstance(requirement, str) else None
+        if minimum is None:
+            blockers.append("Unsupported Node version constraint (supported form: >=18)")
+        elif int(minimum[1]) > NODE_MAJOR:
+            blockers.append(f"Required Node major exceeds pinned Node {NODE_MAJOR}")
+    elif requirement:
         blockers.append("Declared runtime version constraint needs validation")
     if dependency and not build:
         blockers.append("Dependency preparation requires a supported build policy")

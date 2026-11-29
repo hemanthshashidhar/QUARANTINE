@@ -51,8 +51,10 @@ exact `review_id` from `plan --json` via `try --approve REVIEW_ID`.
 | --- | --- |
 | Python main.py, app.py or __main__.py | Single conventional entry point. Standard library or pinned requirements with compatible vendored wheels in wheels/. |
 | Flask in requirements.txt and app = Flask(...) in app.py | Curated seven-wheel set for CPython 3.13, Alpine x86-64. Automatic loopback port 8000. |
-| Node package.json | Direct node script or conventional index.js, without project dependencies or build hooks. Supply --port for HTTP. |
+| Node package.json | Direct node script or conventional index.js, without project dependencies or build hooks. Minimum-major engines.node constraints such as >=18 are checked against the pinned Node 22 image. Supply --port for HTTP. |
 | FastAPI, Django, Streamlit, Express, Vite, Next | Static framework hints. Dependency and build workflows outside the supported adapters are blocked. |
+
+A public Node notes server passed homepage and /api/info checks with offline execution. Its write and data-file routes are outside the verified scope. [Run evidence](evidence/public-node.json)
 
 For Node, cache the second pinned image explicitly.
 

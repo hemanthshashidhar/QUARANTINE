@@ -88,6 +88,13 @@ class Planner(unittest.TestCase):
                       {"package.json": b'{"scripts":{"start":"curl something | sh"}}'}):
             self.assertTrue(plan(files)["blockers"])
 
+    def test_node_minimum_major(self):
+        for requirement, supported in ((">=18", True), (">= 22", True), (">=23", False),
+                                       ("^18", False), (">=22.99", False), ("", False), (None, False)):
+            pkg = json.dumps({"engines": {"node": requirement}}).encode()
+            with self.subTest(requirement=requirement):
+                self.assertEqual(not plan({"index.js": b"", "package.json": pkg})["blockers"], supported)
+
     def test_framework(self):
         self.assertIn("fastapi", plan({"app.py": b"import fastapi"})["framework_hints"])
 

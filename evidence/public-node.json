@@ -1,0 +1,35 @@
+{
+  "source": "Bitshank-2338/devweekends-nodejs-fundamentals",
+  "commit": "f3852cfe2150210acc4fb39b9212e03cb7c21754",
+  "review_id": "8cbc18f0c1cdc45a269a9bb2d2130c5f271fb3dc6eb64331995afcefefb1f4c9",
+  "session": "q-5d113bb192da650a67c24ab1",
+  "homepage": {
+    "status": 200,
+    "bytes": 2394
+  },
+  "api_info": {
+    "project": "Node.js Fundamentals",
+    "runtime": "Node.js",
+    "server": "Native http module",
+    "storage": "JSON file using fs",
+    "nodeVersion": "v22.23.5"
+  },
+  "logs": "Server running at http://localhost:3000\n[request] GET /\n[request] GET /\n[request] GET /\n[request] GET /api/info\n",
+  "metrics": [
+    {
+      "id": "be2a6fc2c89f",
+      "name": "q-5d113bb192da650a67c24ab1",
+      "cpu_time": "453.165ms",
+      "cpu_percent": "6.26%",
+      "avg_cpu": "6.26%",
+      "mem_usage": "10.32MB / 268.4MB",
+      "mem_percent": "3.85%",
+      "net_io": "0B / 0B",
+      "block_io": "0B / 0B",
+      "pids": "11"
+    }
+  ],
+  "startup_seconds": 5.452,
+  "destroy_seconds": 3.543,
+  "retained_sessions": []
+}
