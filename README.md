@@ -1,4 +1,4 @@
-![QUARANTINE](assets/mark.svg) 
+![QUARANTINE](assets/mark.svg)  
 
 # Try anything. Install nothing.
 
